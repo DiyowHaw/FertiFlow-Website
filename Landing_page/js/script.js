@@ -174,11 +174,13 @@ runBtn.addEventListener("click", () => {
   }));
 })();
 
-/* ---------- Saran & masukan: kirim ke database lewat PHP ---------- */
+/* ---------- Saran & masukan: kirim ke Firebase (Cloud Firestore, koleksi "saran") ---------- */
 (function(){
   const form = document.getElementById("saranForm");
   if (!form) return;
-  const API = "../php/simpan_saran.php";
+  // window.kirimSaran disiapkan oleh js/firebase-saran.js (dimuat sebagai module)
+  const siap = () => typeof window.kirimSaran === "function" ? Promise.resolve() :
+    new Promise((ok, gagal) => { window.addEventListener("firebase-siap", ok, { once: true }); setTimeout(() => gagal(Object.assign(new Error("timeout"), { code: "timeout" })), 8000); });
   const pesan = form.pesan, email = form.email, btn = document.getElementById("sKirim");
   const status = document.getElementById("sStatus");
   const err = { pesan: document.getElementById("sPesanErr"), email: document.getElementById("sEmailErr") };
@@ -193,7 +195,7 @@ runBtn.addEventListener("click", () => {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     setStatus("", "");
-    // Validasi di browser (server tetap memeriksa ulang)
+    // Validasi di browser (aturan Firestore juga memeriksa ulang)
     const p = pesan.value.trim(), em = email.value.trim();
     let ok = true;
     if (p.length < 10){ setErr("pesan", "Tulis saran minimal 10 karakter."); ok = false; } else setErr("pesan", "");
@@ -202,17 +204,20 @@ runBtn.addEventListener("click", () => {
 
     btn.disabled = true; btn.textContent = "Mengirim…";
     try{
-      const res = await fetch(API, { method: "POST", body: new FormData(form) });
-      const data = await res.json();          // gagal di sini kalau server tidak menjalankan PHP
-      if (data.ok){
-        form.reset();
-        setStatus("Terima kasih! Saranmu sudah kami terima.", "ok");
-      } else {
-        if (data.errors){ Object.entries(data.errors).forEach(([k, v]) => err[k] && setErr(k, v)); }
-        setStatus(data.message || "Saran belum terkirim. Periksa isian di atas.", "bad");
-      }
-    }catch(_){
-      setStatus("Saran belum terkirim karena server tidak merespons. Coba lagi nanti.", "bad");
+      await siap();
+      await window.kirimSaran({ nama: form.nama.value.trim(), email: em, pesan: p });
+      form.reset();
+      setStatus("Terima kasih! Saranmu sudah kami terima.", "ok");
+    }catch(e){
+      console.error("[saran]", e);
+      const code = (e && (e.code || e.message)) || "";
+      const why = location.protocol === "file:" ? "Halaman dibuka langsung dari file. Buka lewat server lokal (Live Server/XAMPP), bukan dobel-klik."
+        : code === "timeout" ? "Firebase belum termuat. Periksa koneksi internet, lalu muat ulang halaman."
+        : code === "permission-denied" ? "Ditolak aturan Firestore. Pasang aturan dari file firebase/firestore-saran.rules."
+        : /not-found|NOT_FOUND|does not exist/i.test(code) ? "Database Firestore belum dibuat di project fertiflow-42dec."
+        : code === "unavailable" ? "Tidak bisa terhubung ke Firebase. Periksa koneksi internet."
+        : "Periksa koneksi internet lalu coba lagi.";
+      setStatus("Saran belum terkirim. " + why + (code ? " (kode: " + code + ")" : ""), "bad");
     }
     btn.disabled = false; btn.textContent = "Kirim saran";
   });

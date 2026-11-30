@@ -836,3 +836,267 @@ details{padding:.75rem 1rem}
 .auth-done small{color:var(--muted);font-size:.8rem;max-width:32ch}
 .auth-done .btn{width:100%;justify-content:center;margin-top:.2rem}
 .done-note{font-size:.78rem !important;font-style:italic}
+
+/* Grafik batang di fitur Aktivitas butuh tinggi tetap (tinggi % batang dihitung dari sini) */
+.feat-vis .v-bars{height:104px}
+
+/* ===== Bulatan landing page (bagian Tampilan): hijau muda di mode terang, hijau tua di mode gelap ===== */
+.bubbles{--bub-a:#A4CDBF;--bub-b:#B6D9CC;--bub-c:#C9E4D9}
+:root[data-theme="dark"] .bubbles{--bub-a:#244B3E;--bub-b:#1B3A30;--bub-c:#132B23}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bubbles{--bub-a:#244B3E;--bub-b:#1B3A30;--bub-c:#132B23}}
+.bubbles span,.bubbles .b1,.bubbles .b2{background:radial-gradient(circle at 42% 40%,var(--bub-a) 0%,var(--bub-b) 55%,var(--bub-c) 100%)}
+.bubbles .b1,.bubbles .b2{-webkit-mask:linear-gradient(to bottom,#000 70%,transparent 100%);mask:linear-gradient(to bottom,#000 70%,transparent 100%)}
+
+/* ===== Hero: lingkaran konsentris + pola titik pindah ke belakang judul "Air dan pupuk" ===== */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(color-mix(in srgb,var(--brand) 70%,transparent) 1.5px,transparent 1.8px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 34% 62% at 24% 42%,#000 0,transparent 100%);
+  mask-image:radial-gradient(ellipse 34% 62% at 24% 42%,#000 0,transparent 100%);opacity:.6}
+.hero::after{content:"";position:absolute;pointer-events:none;z-index:0;
+  width:760px;height:760px;left:calc(50% - 720px + 140px);top:46%;transform:translate(-50%,-50%);border-radius:50%;
+  background:
+    radial-gradient(circle,color-mix(in srgb,var(--brand) 14%,transparent) 0 22%,transparent 23%),
+    repeating-radial-gradient(circle,transparent 0 58px,color-mix(in srgb,var(--brand) 55%,transparent) 58px 59.5px);
+  -webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);
+  mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+@media (max-width:1440px){.hero::after{left:22%}}
+/* teks tetap terbaca di atas pola */
+.hero h1,.hero .lede,.hero-meta{text-shadow:0 0 6px var(--bg),0 0 14px var(--bg),0 0 24px var(--bg)}
+@media (max-width:860px){.hero::after{width:520px;height:520px;left:40%;top:30%}}
+
+/* ===== Pita "Yang akan dipantau": hijau sage agak gelap ===== */
+.strip{background:#A9C2B7;border-block:0}
+.strip-title{color:#1F3A31}
+.strip .chip{background:#F4F8F6;border-color:transparent}
+:root[data-theme="dark"] .strip{background:#2C4A40}
+:root[data-theme="dark"] .strip-title{color:#D6E8E0}
+:root[data-theme="dark"] .strip .chip{background:var(--surface)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:#2C4A40}
+  :root:not([data-theme="light"]) .strip-title{color:#D6E8E0}
+  :root:not([data-theme="light"]) .strip .chip{background:var(--surface)}}
+
+/* ===== Tentang: kartu Tim Keluarga Cemara rata bawah dengan form saran ===== */
+@media (min-width:1025px){
+  .about{align-items:stretch}
+  .about > div:first-child{display:flex;flex-direction:column}
+  .about > div:first-child .team-card{margin-top:auto}
+  .about-side{display:flex;flex-direction:column}
+  .about-side > .contact{flex:1}
+}
+
+/* ===== Hero: gradasi warna mengikuti desain acuan (zip) ===== */
+.hero{
+  background:
+    radial-gradient(720px 460px at 90% 6%,color-mix(in srgb,#0ea5e9 17%,transparent),transparent 70%),
+    radial-gradient(820px 540px at 76% 80%,color-mix(in srgb,#10b981 20%,transparent),transparent 70%),
+    radial-gradient(560px 380px at 6% 2%,color-mix(in srgb,#0aa5a5 13%,transparent),transparent 70%),
+    radial-gradient(620px 420px at 0% 100%,#d1fae5,transparent 70%),
+    linear-gradient(180deg,#e6f4ee,#f3f9f6 85%)}
+:root[data-theme="dark"] .hero{
+  background:
+    radial-gradient(720px 460px at 90% 6%,color-mix(in srgb,#0284c7 17%,transparent),transparent 70%),
+    radial-gradient(820px 540px at 76% 80%,color-mix(in srgb,#34d399 20%,transparent),transparent 70%),
+    radial-gradient(560px 380px at 6% 2%,color-mix(in srgb,#2dd4bf 13%,transparent),transparent 70%),
+    radial-gradient(620px 420px at 0% 100%,#123a2e,transparent 70%),
+    linear-gradient(180deg,#0f201b,#0a1613 85%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{
+  background:
+    radial-gradient(720px 460px at 90% 6%,color-mix(in srgb,#0284c7 17%,transparent),transparent 70%),
+    radial-gradient(820px 540px at 76% 80%,color-mix(in srgb,#34d399 20%,transparent),transparent 70%),
+    radial-gradient(560px 380px at 6% 2%,color-mix(in srgb,#2dd4bf 13%,transparent),transparent 70%),
+    radial-gradient(620px 420px at 0% 100%,#123a2e,transparent 70%),
+    linear-gradient(180deg,#0f201b,#0a1613 85%)}}
+.hero h1,.hero .lede,.hero-meta{text-shadow:0 0 6px #f3f9f6,0 0 14px #f3f9f6,0 0 24px #f3f9f6}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .hero .lede,:root[data-theme="dark"] .hero-meta{text-shadow:0 0 6px #0a1613,0 0 14px #0a1613,0 0 24px #0a1613}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1,:root:not([data-theme="light"]) .hero .lede,:root:not([data-theme="light"]) .hero-meta{text-shadow:0 0 6px #0a1613,0 0 14px #0a1613,0 0 24px #0a1613}}
+
+/* ===== Pita "Yang akan dipantau": hijau sage tua / matang ===== */
+.strip{background:linear-gradient(100deg,#5E9A78,#6EA886);border-block:0}
+.strip-title{color:#F1F7F4}
+.strip .chip{background:#F4F8F6;border-color:transparent;color:#0F2A22}
+:root[data-theme="dark"] .strip{background:linear-gradient(100deg,#3D7458,#4A8265)}
+:root[data-theme="dark"] .strip-title{color:#E4F3EC}
+:root[data-theme="dark"] .strip .chip{background:#12261F;color:#E4F3EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:linear-gradient(100deg,#3D7458,#4A8265)}
+  :root:not([data-theme="light"]) .strip-title{color:#E4F3EC}
+  :root:not([data-theme="light"]) .strip .chip{background:#12261F;color:#E4F3EC}}
+/* judul hero: "lahan terpantau dari genggaman." bergradasi hijau → biru seperti desain acuan */
+.hero h1 em{background:linear-gradient(100deg,#10b981,#0ea5e9);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 0 8px #f3f9f6) drop-shadow(0 0 18px #f3f9f6)}
+:root[data-theme="dark"] .hero h1 em{background:linear-gradient(100deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px #0a1613)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:linear-gradient(100deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 8px #0a1613)}}
+
+/* ===== Pita "Yang akan dipantau" — versi final: hijau zamrud-sage matang, chip kaca ===== */
+.strip{position:relative;overflow:hidden;border-block:0;
+  background:
+    radial-gradient(600px 160px at 12% 0%,rgba(209,250,229,.22),transparent 70%),
+    radial-gradient(520px 180px at 92% 100%,rgba(14,165,233,.18),transparent 70%),
+    linear-gradient(110deg,#2F6B52 0%,#3A7D62 48%,#2F7A6C 100%)}
+.strip::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.strip .wrap{position:relative;padding-block:1.35rem 1.5rem}
+.strip-title{color:#CFF3E2;letter-spacing:.12em}
+.strip .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#FFFFFF;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px -12px rgba(0,0,0,.45)}
+.strip .chip i{box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+:root[data-theme="dark"] .strip{background:
+    radial-gradient(600px 160px at 12% 0%,rgba(52,211,153,.14),transparent 70%),
+    radial-gradient(520px 180px at 92% 100%,rgba(56,189,248,.12),transparent 70%),
+    linear-gradient(110deg,#1E4A3A 0%,#25584A 48%,#1F5550 100%)}
+:root[data-theme="dark"] .strip-title{color:#A7F3D0}
+:root[data-theme="dark"] .strip .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#E4F3EC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:
+    radial-gradient(600px 160px at 12% 0%,rgba(52,211,153,.14),transparent 70%),
+    radial-gradient(520px 180px at 92% 100%,rgba(56,189,248,.12),transparent 70%),
+    linear-gradient(110deg,#1E4A3A 0%,#25584A 48%,#1F5550 100%)}
+  :root:not([data-theme="light"]) .strip-title{color:#A7F3D0}
+  :root:not([data-theme="light"]) .strip .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#E4F3EC}}
+
+/* ===== Judul hero: 4 baris besar seperti desain acuan ===== */
+.hero h1{font-size:clamp(2.3rem,5vw,4.1rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:.9rem 0 1.2rem}
+.hero .lede{margin-top:0}
+@media (max-width:700px){.br-lg{display:none}}
+
+/* ===== Revisi 27 Nov malam ===== */
+/* garis lingkaran di belakang judul dihapus (pola titik tetap) */
+.hero::after{display:none}
+/* chip di pita: putih */
+.strip .chip{background:#FFFFFF;border:1px solid #FFFFFF;color:#0F2A22;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.strip .chip i{box-shadow:none}
+:root[data-theme="dark"] .strip .chip{background:#FFFFFF;border-color:#FFFFFF;color:#0F2A22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip .chip{background:#FFFFFF;border-color:#FFFFFF;color:#0F2A22}}
+
+/* ===== Pita "Yang akan dipantau": warna kartu QR (hijau zamrud → teal), lembut di tepi ===== */
+.strip{background:
+    radial-gradient(700px 200px at 8% 0%,rgba(255,255,255,.14),transparent 70%),
+    linear-gradient(115deg,#0c9f6e,#0f766e 62%,#0e9aa0)}
+.strip::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 14px 18px -14px rgba(6,40,30,.35),inset 0 -14px 18px -14px rgba(6,40,30,.35)}
+.strip-title{color:#E6FFF4}
+:root[data-theme="dark"] .strip{background:
+    radial-gradient(700px 200px at 8% 0%,rgba(255,255,255,.08),transparent 70%),
+    linear-gradient(115deg,#0a7d58,#0c5f59 62%,#0b7c80)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:
+    radial-gradient(700px 200px at 8% 0%,rgba(255,255,255,.08),transparent 70%),
+    linear-gradient(115deg,#0a7d58,#0c5f59 62%,#0b7c80)}}
+
+/* ===== Bayangan lembut di tiap section / kartu ===== */
+:root{--sh-card:0 22px 44px -26px rgba(6,78,59,.38),0 3px 10px -4px rgba(6,78,59,.10)}
+:root[data-theme="dark"]{--sh-card:0 22px 44px -24px rgba(0,0,0,.75),0 3px 10px -4px rgba(0,0,0,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-card:0 22px 44px -24px rgba(0,0,0,.75),0 3px 10px -4px rgba(0,0,0,.4)}}
+.strip{box-shadow:0 14px 30px -18px rgba(6,60,45,.55)}
+.strip::after{display:none}
+.feat-panel,.plant-stage,.viewer-tabs,.scan,.result,.faq details,.team-card,.about-side .contact,.dl-card{box-shadow:var(--sh-card)}
+.viewer .phone,.phone-stage .phone{box-shadow:0 30px 60px -30px rgba(6,60,45,.55),0 6px 16px -8px rgba(6,60,45,.2)}
+.strip .chip,.fpick,.pick{box-shadow:0 6px 14px -10px rgba(6,60,45,.45)}
+
+/* ===== Section "Pertanyaan umum": latar hijau senada tombol Daftar ===== */
+#faq{position:relative;overflow:hidden;
+  background:
+    radial-gradient(700px 320px at 0% 0%,rgba(255,255,255,.16),transparent 70%),
+    radial-gradient(640px 320px at 100% 100%,rgba(14,165,233,.16),transparent 70%),
+    linear-gradient(120deg,#12a979 0%,#0f9a84 55%,#0c9396 100%);
+  box-shadow:inset 0 18px 24px -20px rgba(6,40,30,.35),inset 0 -18px 24px -20px rgba(6,40,30,.35)}
+#faq::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 75%);mask-image:linear-gradient(90deg,transparent 40%,#000 75%)}
+#faq .wrap{position:relative}
+#faq .eyebrow{color:#D3FBEA}
+#faq h2{color:#FFFFFF}
+#faq .faq details{background:#FFFFFF;border-color:transparent;box-shadow:0 18px 36px -22px rgba(4,40,30,.55),0 2px 6px -2px rgba(4,40,30,.15)}
+#faq .faq details[open]{border-color:#BFF0DA}
+:root[data-theme="dark"] #faq{background:
+    radial-gradient(700px 320px at 0% 0%,rgba(255,255,255,.06),transparent 70%),
+    radial-gradient(640px 320px at 100% 100%,rgba(56,189,248,.10),transparent 70%),
+    linear-gradient(120deg,#0b6e51 0%,#0b6157 55%,#0a5d62 100%)}
+:root[data-theme="dark"] #faq .faq details{background:#12261F;box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #faq{background:
+    radial-gradient(700px 320px at 0% 0%,rgba(255,255,255,.06),transparent 70%),
+    radial-gradient(640px 320px at 100% 100%,rgba(56,189,248,.10),transparent 70%),
+    linear-gradient(120deg,#0b6e51 0%,#0b6157 55%,#0a5d62 100%)}
+  :root:not([data-theme="light"]) #faq .faq details{background:#12261F;box-shadow:0 18px 36px -22px rgba(0,0,0,.7)}}
+
+/* ===== Section "Pertanyaan umum" v3: satu keluarga warna hijau, tanpa gradasi biru & animasi putar ===== */
+#faq{
+  --faq-bg:#F3F8F5; --faq-card:#FFFFFF;
+  --faq-line:#BFDCCD; --faq-hover:#1FA971; --faq-open:#0B7A55;
+  --faq-open-bg:#F6FBF8; --faq-answer:#3F5F53;
+  --faq-text:#0F3D2E; --faq-chev:#0B7A55; --faq-chev-hover:#1FA971;
+  --faq-shadow:0 12px 26px -16px rgba(11,122,85,.18),0 2px 6px -2px rgba(11,122,85,.10);
+  background:var(--faq-bg);
+  box-shadow:inset 0 16px 22px -20px rgba(11,122,85,.10),inset 0 -16px 22px -20px rgba(11,122,85,.10)}
+#faq::before{display:none}
+#faq .eyebrow{color:var(--faq-open)}
+#faq h2{color:var(--faq-text)}
+#faq .faq details,#faq .faq details[open]{
+  background:var(--faq-card);
+  border:1px solid var(--faq-line);
+  animation:none;
+  box-shadow:var(--faq-shadow);
+  transition:border-color .2s,box-shadow .2s}
+#faq .faq details:hover{border-color:var(--faq-hover)}
+#faq .faq details[open]{border-color:var(--faq-open);background:var(--faq-open-bg);
+  box-shadow:inset 4px 0 0 var(--faq-open),0 0 0 1px var(--faq-open),var(--faq-shadow)}
+#faq .faq summary{color:var(--faq-text)}
+#faq .faq summary::after,#faq .faq details[open] summary::after{border-color:var(--faq-chev);transition:transform .2s,border-color .2s}
+#faq .faq details:hover summary::after{border-color:var(--faq-chev-hover)}
+#faq .faq details[open] summary::after{border-color:var(--faq-open)}
+#faq .faq details p{color:var(--faq-answer);margin-top:.9rem;line-height:1.7}
+/* matikan sorot kursor di FAQ (tampak seperti noda di latar terang) */
+#faq .faq details.spot::before{display:none}
+
+/* Mode gelap */
+:root[data-theme="dark"] #faq{
+  --faq-bg:#0F201B; --faq-card:#12261F; --faq-line:#2A4A3E; --faq-open-bg:#163029; --faq-answer:#B7CFC5; --faq-hover:#34D399; --faq-open:#34D399;
+  --faq-text:#E4F3EC; --faq-chev:#6EE7B7; --faq-chev-hover:#34D399;
+  --faq-shadow:0 14px 30px -22px rgba(0,0,0,.7);
+  box-shadow:inset 0 16px 22px -20px rgba(0,0,0,.6),inset 0 -16px 22px -20px rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #faq{
+    --faq-bg:#0F201B; --faq-card:#12261F; --faq-line:#2A4A3E; --faq-open-bg:#163029; --faq-answer:#B7CFC5; --faq-hover:#34D399; --faq-open:#34D399;
+    --faq-text:#E4F3EC; --faq-chev:#6EE7B7; --faq-chev-hover:#34D399;
+    --faq-shadow:0 14px 30px -22px rgba(0,0,0,.7);
+    box-shadow:inset 0 16px 22px -20px rgba(0,0,0,.6),inset 0 -16px 22px -20px rgba(0,0,0,.6)}}
+
+/* ===== Hero: foto kebun cabai sebagai latar (img/hero-kebun-cabai.jpg) ===== */
+.hero{
+  background:
+    linear-gradient(90deg,rgba(243,249,246,.95) 0%,rgba(243,249,246,.88) 38%,rgba(243,249,246,.45) 70%,rgba(243,249,246,.15) 100%),
+    url("../img/hero-kebun-cabai.jpg") center 40%/cover no-repeat}
+:root[data-theme="dark"] .hero{
+  background:
+    linear-gradient(90deg,rgba(10,22,19,.94) 0%,rgba(10,22,19,.86) 38%,rgba(10,22,19,.55) 70%,rgba(10,22,19,.35) 100%),
+    url("../img/hero-kebun-cabai.jpg") center 40%/cover no-repeat}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{
+  background:
+    linear-gradient(90deg,rgba(10,22,19,.94) 0%,rgba(10,22,19,.86) 38%,rgba(10,22,19,.55) 70%,rgba(10,22,19,.35) 100%),
+    url("../img/hero-kebun-cabai.jpg") center 40%/cover no-repeat}}
+/* pola titik tidak dipakai di atas foto */
+.hero::before{display:none}
+/* layar sempit: teks & ponsel bertumpuk, lapisan dibuat merata agar teks tetap terbaca */
+@media (max-width:900px){
+  .hero{background:
+    linear-gradient(180deg,rgba(243,249,246,.92) 0%,rgba(243,249,246,.85) 55%,rgba(243,249,246,.55) 100%),
+    url("../img/hero-kebun-cabai.jpg") center/cover no-repeat}
+  :root[data-theme="dark"] .hero{background:
+    linear-gradient(180deg,rgba(10,22,19,.92) 0%,rgba(10,22,19,.85) 55%,rgba(10,22,19,.6) 100%),
+    url("../img/hero-kebun-cabai.jpg") center/cover no-repeat}
+}
+@media (max-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:
+    linear-gradient(180deg,rgba(10,22,19,.92) 0%,rgba(10,22,19,.85) 55%,rgba(10,22,19,.6) 100%),
+    url("../img/hero-kebun-cabai.jpg") center/cover no-repeat}}
+/* lingkaran di belakang ponsel dihapus agar foto latar terlihat utuh */
+.phone-stage::before{display:none}
+
+/* ===== Pita "Yang akan dipantau": hijau hutan tua, senada daun di foto hero ===== */
+.strip{background:linear-gradient(110deg,#123628,#1b4a37 60%,#1f5540)}
+.strip-title{color:#BDEBD3}
+/* mode gelap: sedikit lebih terang dari latar halaman agar pita tetap terlihat */
+:root[data-theme="dark"] .strip{background:linear-gradient(110deg,#17402f,#1f5240 60%,#245c47)}
+:root[data-theme="dark"] .strip-title{color:#BDEBD3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:linear-gradient(110deg,#17402f,#1f5240 60%,#245c47)}
+  :root:not([data-theme="light"]) .strip-title{color:#BDEBD3}}

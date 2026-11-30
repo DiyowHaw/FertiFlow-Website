@@ -1,0 +1,317 @@
+/* Gaya khusus halaman Saran & Masukan.
+   Kerangka halaman memakai dashboard.css; komponen kartu, toolbar, dan tabel memakai Pengguna.css. */
+
+/* Jarak kartu daftar pesan dari kartu statistik */
+.sm-list-card {
+  margin-top: 22px;
+}
+
+/* ---------- Isi tabel pesan ---------- */
+.sm-td-message {
+  padding-right: 18px !important;
+}
+
+.sm-msg-subject,
+.sm-user-email,
+.sm-msg-excerpt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-msg-excerpt {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- Badge status ---------- */
+.sm-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sm-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge-unread {
+  background: #feecdc;
+  color: #c2410c;
+}
+
+.badge-unread .sm-status-dot {
+  background: #ea580c;
+}
+
+.badge-read {
+  background: #e2ebe6;
+  color: #4b5e54;
+}
+
+.badge-read .sm-status-dot {
+  background: #6b7f74;
+}
+
+.badge-replied {
+  background: #dcfce7;
+  color: #0a7b4b;
+}
+
+.badge-replied .sm-status-dot {
+  background: #10b981;
+}
+
+/* ---------- Tombol aksi baris ---------- */
+.sm-row-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--nav-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sm-row-btn:hover {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.sm-row-btn:focus-visible {
+  outline: 3px solid rgba(18, 184, 134, 0.4);
+  outline-offset: 2px;
+}
+
+/* ================= SCRIM & MODAL ================= */
+.sm-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(24, 42, 34, 0.48);
+}
+
+.sm-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 20px 45px rgba(10, 30, 20, 0.22);
+}
+
+.sm-modal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sm-modal-kicker {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+
+.sm-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sm-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--nav-ink);
+  cursor: pointer;
+}
+
+.sm-modal-close:hover {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.sm-detail-sender {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.sm-detail-sender strong {
+  color: var(--ink);
+}
+
+.sm-detail-body {
+  margin-bottom: 16px;
+  padding: 13px 15px;
+  background: var(--track);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.sm-reply-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-reply-label {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sm-reply-form textarea {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: var(--track);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.sm-reply-form textarea:focus {
+  border-color: var(--green);
+}
+
+.sm-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sm-btn-cancel {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sm-btn-primary {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #0a7b4b;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sm-btn-primary:hover {
+  background: #08643d;
+}
+
+/* TOAST */
+.sm-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 1200;
+  transform: translateX(-50%);
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--card);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* Dark mode */
+.app[data-theme="dark"] .badge-unread {
+  background: #3a2410;
+  color: #fb923c;
+}
+
+.app[data-theme="dark"] .badge-unread .sm-status-dot {
+  background: #fb923c;
+}
+
+.app[data-theme="dark"] .badge-read {
+  background: #1f342a;
+  color: #a9c2b6;
+}
+
+.app[data-theme="dark"] .badge-read .sm-status-dot {
+  background: #a9c2b6;
+}
+
+.app[data-theme="dark"] .badge-replied {
+  background: #123b2a;
+  color: #4ade9c;
+}
+
+.app[data-theme="dark"] .badge-replied .sm-status-dot {
+  background: #4ade9c;
+}
+
+.app[data-theme="dark"] .sm-modal {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .sm-list-card .pg-filter {
+    width: 100%;
+  }
+
+  .sm-modal {
+    padding: 20px;
+  }
+
+  .sm-modal-footer {
+    flex-wrap: wrap;
+  }
+}

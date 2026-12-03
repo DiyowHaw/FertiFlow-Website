@@ -1323,6 +1323,8 @@ details{padding:.75rem 1rem}
 .v-click:hover{border-color:#1FA971;box-shadow:0 4px 12px -8px rgba(11,122,85,.35)}
 .v-click:active{transform:scale(.97)}
 .v-click:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
+.v-click.is-disabled{cursor:not-allowed;opacity:.55}
+.v-click.is-disabled:hover{border-color:var(--line);box-shadow:none}
 .tg,.tg::after{transition:background .2s,left .2s}
 .v-check div.is-done{color:var(--muted);text-decoration:line-through}
 .v-check i{transition:background .2s}

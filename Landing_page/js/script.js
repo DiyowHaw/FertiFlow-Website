@@ -358,16 +358,50 @@ runBtn.addEventListener("click", () => {
 /* ---------- Kartu fitur interaktif: sakelar pompa, pilih hari jadwal, centang penanganan ---------- */
 (function(){
   // 1) Sakelar Penyiraman Otomatis / Pestisida A / Pestisida B
-  document.querySelectorAll(".v-sw > div").forEach(row => {
-    const tg = row.querySelector(".tg"); if (!tg) return;
-    const name = row.firstChild.textContent.trim();
-    row.classList.add("v-click");
-    row.setAttribute("role", "switch"); row.tabIndex = 0;
-    const sync = () => { row.setAttribute("aria-checked", tg.classList.contains("on")); row.setAttribute("aria-label", name + (tg.classList.contains("on") ? " menyala" : " mati")); };
-    const flip = () => { tg.classList.toggle("on"); sync(); };
+  document.querySelectorAll(".v-sw").forEach(group => {
+    const rows = [...group.querySelectorAll(":scope > div")].map(row => {
+      const tg = row.querySelector(".tg");
+      if (!tg) return null;
+      const name = row.firstChild.textContent.trim();
+      row.classList.add("v-click");
+      row.setAttribute("role", "switch");
+      return { row, tg, name };
+    }).filter(Boolean);
+    const watering = rows.find(({ name }) => name === "Penyiraman Otomatis");
+    if (!watering) return;
+
+    const sync = () => {
+      rows.forEach(({ row, tg, name }) => {
+        const isOn = tg.classList.contains("on");
+        const disabled = row !== watering.row && watering.tg.classList.contains("on");
+        row.tabIndex = disabled ? -1 : 0;
+        row.classList.toggle("is-disabled", disabled);
+        row.setAttribute("aria-disabled", String(disabled));
+        row.setAttribute("aria-checked", String(isOn));
+        row.setAttribute("aria-label", name + (isOn ? " menyala" : " mati"));
+      });
+    };
+    const flip = target => {
+      if (target.row.getAttribute("aria-disabled") === "true") return;
+      target.tg.classList.toggle("on");
+      if (target.row === watering.row && target.tg.classList.contains("on")) {
+        rows.filter(({ row }) => row !== watering.row).forEach(({ tg }) => tg.classList.remove("on"));
+      } else if (target.tg.classList.contains("on")) {
+        watering.tg.classList.remove("on");
+      }
+      sync();
+    };
+
+    rows.forEach(target => {
+      target.row.addEventListener("click", () => flip(target));
+      target.row.addEventListener("keydown", event => {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          flip(target);
+        }
+      });
+    });
     sync();
-    row.addEventListener("click", flip);
-    row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } });
   });
 
   // 2) Jadwal: klik hari -> jadwal hari itu tampil

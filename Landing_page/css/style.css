@@ -1100,3 +1100,234 @@ details{padding:.75rem 1rem}
 :root[data-theme="dark"] .strip-title{color:#BDEBD3}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:linear-gradient(110deg,#17402f,#1f5240 60%,#245c47)}
   :root:not([data-theme="light"]) .strip-title{color:#BDEBD3}}
+
+/* =====================================================================
+   Revisi 2 Des
+   ===================================================================== */
+
+/* 4. Header: transparan di atas foto hero, berwarna saat halaman di-scroll */
+.nav{background:transparent;border-bottom:1px solid transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;transition:background .25s,border-color .25s,box-shadow .25s}
+.nav.scrolled{background:color-mix(in srgb,var(--surface) 82%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 8px 24px -18px rgba(6,60,45,.45)}
+:root[data-theme="dark"] .nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent)}}
+/* foto hero diteruskan ke belakang header */
+.hero{margin-top:calc(-1 * var(--navh,67px))}
+.hero .wrap{padding-top:calc(var(--navh,67px) + clamp(1.5rem,4svh,3rem))}
+
+/* 2. Chip pantauan: sedikit lebih besar + ikon sesuai nama */
+.strip .chip{font-size:14.5px;font-weight:500;padding:.45rem .85rem .45rem .5rem;gap:.45rem}
+.chip-ic{width:25px;height:25px;padding:5px;border-radius:50%;flex:none;color:var(--ic);
+  background:color-mix(in srgb,var(--ic) 14%,#fff)}
+.strip .chips{gap:.6rem .55rem;padding-left:0}
+@media (max-width:620px){.strip .chip{font-size:14px;padding:.5rem .95rem .5rem .55rem}.chip-ic{width:24px;height:24px}}
+
+/* 3. HP di bagian Tampilan lebih besar, tab diturunkan sedikit */
+.viewer{gap:2.4rem}
+.viewer-phone{width:min(340px,80vw)}
+@media (max-width:620px){.viewer{gap:1.6rem}}
+
+/* 5. Kotak hasil diagnosis sejajar dengan tombol simulasi */
+@media (min-width:901px){
+  .demo{align-items:stretch}
+  .demo-copy{align-content:start;grid-template-rows:auto auto auto auto 1fr}
+  .demo-copy .hero-ctas{align-self:end;margin-top:0!important}
+}
+
+/* 1. Teks Tentang tidak mepet ke kotak tim; kotak tim warnanya menyatu */
+.about-text{margin-bottom:1.6rem}
+.team-card{background:color-mix(in srgb,var(--surface) 72%,var(--brand-soft));border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line))}
+:root[data-theme="dark"] .team-card{background:var(--surface)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .team-card{background:var(--surface)}}
+
+/* 6. Footer: Instagram FertiFlow & Prodi TRPL */
+.foot-right{display:grid;gap:1.4rem;justify-items:end}
+.foot-social{display:grid;gap:.6rem;justify-items:stretch;justify-self:end}
+.foot-social-title{text-align:right}
+.foot-social-title{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-strong)}
+.ig-link{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit;padding:.45rem .9rem .45rem .5rem;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.ig-link:hover{border-color:var(--brand);transform:translateY(-1px)}
+.ig-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;
+  background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF)}
+.ig-ic svg{width:19px;height:19px}
+.ig-link b{display:block;font-size:14px;color:var(--ink)}
+.ig-link small{display:block;font-size:12px;color:var(--muted)}
+@media (max-width:760px){.foot-right{justify-items:start}.foot-social{justify-self:start}.foot-social-title{text-align:left}}
+
+/* =====================================================================
+   Revisi 2 Des (2)
+   ===================================================================== */
+/* Ikon chip: sama dengan ikon kartu sensor di admin (kotak gradasi, ikon putih) */
+.chip-ic{width:28px;height:28px;padding:5px;border-radius:9px;color:#fff;stroke:#fff;
+  background:linear-gradient(135deg,var(--ic),color-mix(in srgb,var(--ic) 65%,#fff));
+  box-shadow:0 4px 8px -4px var(--ic)}
+@media (max-width:620px){.chip-ic{width:26px;height:26px}}
+
+/* Kotak Saran dan masukan: warna latar sama dengan bagian FAQ */
+.about-side .contact,#tentang .contact{background:#F3F8F5}
+:root[data-theme="dark"] .about-side .contact,:root[data-theme="dark"] #tentang .contact{background:#0F201B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .about-side .contact,:root:not([data-theme="light"]) #tentang .contact{background:#0F201B}}
+
+/* Footer Instagram: tanpa kotak putih & tanpa judul */
+.ig-link{background:none;border:0;padding:0;border-radius:0}
+.ig-link:hover{transform:none}
+.ig-link:hover b{color:var(--brand-strong)}
+.foot-social{justify-items:end}
+@media (max-width:760px){.foot-social{justify-items:start}}
+/* chip tetap satu baris di layar laptop */
+.strip .chip{padding:.4rem .8rem .4rem .42rem;gap:.45rem}
+.chip-ic{width:26px;height:26px;padding:4.5px;border-radius:8px}
+.strip .chips{gap:.6rem .5rem}
+/* Instagram footer: rata kiri dalam satu kelompok di sisi kanan */
+.foot-social{justify-items:start;justify-self:end}
+@media (max-width:760px){.foot-social{justify-self:start}}
+/* Bagian Tampilan: HP menyesuaikan tinggi layar → judul, HP, dan tab muat dalam satu layar */
+.viewer{gap:1.2rem}
+.viewer-phone{width:min(320px,80vw,calc((100svh - var(--navh,67px) - 222px) * 0.4737 + 16px))}
+@media (max-width:620px){.viewer{gap:1rem}}
+@media (max-width:620px){.viewer-phone{width:min(320px,80vw,calc((100svh - var(--navh,67px) - 262px) * 0.4737 + 16px))}}
+/* Footer: font Poppins dipastikan; Program Studi tanpa ikon Instagram */
+.foot-social,.foot-social *{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+.ig-link b,.foot-prodi b{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink)}
+.ig-link small,.foot-prodi small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.foot-prodi{line-height:1.5}
+/* Ikon Prodi: toga (bukan Instagram), kotak hijau */
+.prodi-ic{background:linear-gradient(135deg,#059669,#0D9488)}
+.foot-prodi:hover b{color:var(--ink)}
+/* Teks FertiFlow & Prodi di footer: Poppins */
+.foot-social b,.foot-social small{font-family:"Poppins",sans-serif!important;font-style:normal}
+.foot-social b{font-weight:600}
+.foot-social small{font-weight:400}
+/* Footer kanan: atas sejajar menu "Fitur", bawah sejajar "FertiFlow v2.4.0"; teks sebesar teks kiri */
+@media (min-width:761px){
+  footer .wrap{align-items:stretch}
+  .foot-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:1rem}
+  .foot-social{gap:.9rem}
+}
+.foot-social b{font-size:16px;line-height:1.35}
+.foot-social small{font-size:14px;line-height:1.4}
+.ig-ic{width:40px;height:40px;border-radius:11px}
+.ig-ic svg{width:21px;height:21px}
+.ig-link{gap:.8rem}
+/* Blok fertiflow & Prodi: kiri sejajar "Fitur", kanan sejajar "Tentang" (selebar menu) */
+@media (min-width:761px){
+  .foot-right{align-items:stretch}
+  .foot-right nav{justify-content:flex-start}
+  .foot-social{width:0;min-width:100%;justify-self:stretch;justify-items:stretch}
+}
+/* Nama Prodi satu baris; menu Fitur…Tentang dilebarkan mengikuti, jadi tetap sejajar */
+.foot-prodi b{white-space:nowrap;font-size:14px}
+.ig-link:not(.foot-prodi) b{font-size:14px}
+.foot-social small{font-size:13px}
+@media (min-width:761px){
+  .foot-right{width:max-content}
+  .foot-social{width:auto;min-width:0}
+  .foot-right nav{justify-content:space-between;gap:1rem}
+}
+@media (max-width:760px){.foot-prodi b{white-space:normal}}
+
+/* =====================================================================
+   Revisi 2 Des (3)
+   ===================================================================== */
+/* Bagian Tampilan: satu layar penuh, HP sebesar mungkin */
+#tampilan{min-height:calc(100svh - var(--navh,67px));padding-block:.9rem 1.1rem;display:flex;align-items:center}
+#tampilan>.wrap{width:100%}
+#tampilan .sec-head{margin-bottom:.6rem}
+#tampilan .viewer{gap:.9rem}
+.viewer-phone,#tampilan .viewer-phone{width:min(420px,86vw,calc((100svh - var(--navh,67px) - var(--tp-rest,175px)) * 0.4737 + 16px))}
+@media (max-width:620px){#tampilan{--tp-rest:222px}}
+
+/* Kotak Saran & masukan: warna sama dengan kotak Tim di sebelahnya */
+.about-side .contact,#tentang .contact{background:color-mix(in srgb,var(--surface) 72%,var(--brand-soft));
+  border:1px solid color-mix(in srgb,var(--brand) 18%,var(--line))}
+:root[data-theme="dark"] .about-side .contact,:root[data-theme="dark"] #tentang .contact{background:var(--surface)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .about-side .contact,:root:not([data-theme="light"]) #tentang .contact{background:var(--surface)}}
+.saran-form .input,.saran-form input,.saran-form textarea{background:var(--surface)}
+
+/* Bagian Tentang: teks hitam, bukan abu-abu */
+#tentang .about-text,#tentang .about-text p,#tentang .team-card small,#tentang .divisions span,
+#tentang .contact-sub,#tentang .contact label,#tentang .contact label span{color:var(--ink)}
+
+/* Ikon Prodi: logo Polinela */
+.prodi-ic{background:none!important;box-shadow:none}
+.prodi-ic img{width:40px;height:auto;display:block}
+#tentang .contact .opt{color:var(--ink)}
+#tentang .saran-form input::placeholder,#tentang .saran-form textarea::placeholder{color:#4B5F57}
+/* Semua kolom isian Saran seragam: putih berbingkai tipis */
+#tentang .saran-form input:not(.hp),#tentang .saran-form textarea{background:var(--surface)!important;border:1px solid color-mix(in srgb,var(--brand) 16%,var(--line))!important}
+:root[data-theme="dark"] #tentang .saran-form input:not(.hp),:root[data-theme="dark"] #tentang .saran-form textarea{background:var(--bg)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="light"]) #tentang .saran-form textarea{background:var(--bg)!important}}
+/* Form Saran: jarak antar kolom lebih rapat (label naik), tombol diberi ruang dari kolom terakhir */
+#tentang .contact{gap:.6rem}
+#tentang .contact-sub{margin-bottom:.2rem}
+#tentang .saran-form{gap:.55rem}
+#tentang .saran-form .f-row{gap:.3rem}
+#tentang .saran-form .f-row label{margin:0}
+#tentang .saran-form .btn{margin-top:1.1rem}
+/* Kotak Tim & kotak Saran: sudut, jarak dalam, dan nuansa warna disamakan */
+#tentang .team-card,#tentang .contact{border-radius:20px;padding:1.3rem 1.4rem 1.4rem}
+#tentang .team-card::before{display:none}
+/* kolom isian ikut warna kotak, jadi kotak Saran tidak terlihat lebih putih */
+#tentang .saran-form input:not(.hp),#tentang .saran-form textarea{background:color-mix(in srgb,var(--surface) 72%,var(--brand-soft))!important}
+:root[data-theme="dark"] #tentang .saran-form input:not(.hp),:root[data-theme="dark"] #tentang .saran-form textarea{background:var(--bg)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="light"]) #tentang .saran-form textarea{background:var(--bg)!important}}
+/* Kotak Tim: warna persis kotak Saran, tanpa efek sorot */
+#tentang .team-card,#tentang .contact{background:#F2FEF8;border-color:#B5E2D1}
+#tentang .team-card.spot::before,#tentang .team-card::before{display:none!important}
+:root[data-theme="dark"] #tentang .team-card,:root[data-theme="dark"] #tentang .contact{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .team-card,:root:not([data-theme="light"]) #tentang .contact{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}}
+/* Kotak Tim & kotak Saran: hijau #BFDCCD (mode terang) */
+:root:not([data-theme="dark"]) #tentang .team-card,:root:not([data-theme="dark"]) #tentang .contact{background:#BFDCCD;border-color:#A9CDBB}
+:root:not([data-theme="dark"]) #tentang .divisions li{border-color:rgba(15,42,34,.12)}
+:root:not([data-theme="dark"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="dark"]) #tentang .saran-form textarea{background:#FFFFFF!important;border-color:#A9CDBB!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .team-card,:root:not([data-theme="light"]) #tentang .contact{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}
+  :root:not([data-theme="light"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="light"]) #tentang .saran-form textarea{background:var(--bg)!important}}
+/* Kotak Tim & Saran: sedikit lebih muda dari latar bagian (#D9EBE3) */
+:root:not([data-theme="dark"]) #tentang .team-card,:root:not([data-theme="dark"]) #tentang .contact{background:#E6F2EC;border-color:#C6DFD3}
+:root:not([data-theme="dark"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="dark"]) #tentang .saran-form textarea{border-color:#C6DFD3!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .team-card,:root:not([data-theme="light"]) #tentang .contact{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}}
+/* Kotak Tim & Saran: lebih muda lagi */
+:root:not([data-theme="dark"]) #tentang .team-card,:root:not([data-theme="dark"]) #tentang .contact{background:#F1F8F4;border-color:#D3E8DD}
+:root:not([data-theme="dark"]) #tentang .saran-form input:not(.hp),:root:not([data-theme="dark"]) #tentang .saran-form textarea{border-color:#D3E8DD!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .team-card,:root:not([data-theme="light"]) #tentang .contact{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 18%,var(--line))}}
+/* Tentang: keterangan divisi hitam pekat, sedikit lebih tebal */
+#tentang .divisions span{color:#000;font-weight:500;font-size:14px}
+:root[data-theme="dark"] #tentang .divisions span{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #tentang .divisions span{color:#fff}}
+
+/* Footer: ikon kamera Instagram lebih besar; teks lebih besar; mulai sejajar dengan "Fertigasi cerdas…" */
+.ig-ic svg{width:28px;height:28px;stroke-width:2.2}
+.ig-ic,.prodi-ic{width:44px;height:44px;border-radius:12px}
+.prodi-ic img{width:44px}
+.foot-social b{font-size:16px!important}
+.foot-social small{font-size:14px!important}
+.foot-social{gap:.8rem}
+@media (min-width:761px){
+  .foot-right{justify-content:flex-start;gap:0}
+  .foot-social{margin-top:var(--fs-top,26px)}
+}
+/* Kotak Tim: logo FertiFlow menggantikan "KC" */
+#tentang .team-mark{background:none;box-shadow:none;width:48px;height:48px;border-radius:50%}
+#tentang .team-mark img{width:48px;height:48px;display:block}
+/* Footer kanan: atas sejajar "Fertigasi cerdas…", bawah sejajar "FertiFlow v2.4.0" */
+@media (min-width:761px){
+  .foot-social{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.6rem}
+}
+
+/* ===== Kartu fitur interaktif ===== */
+.v-click{cursor:pointer;user-select:none;transition:transform .12s,box-shadow .15s,border-color .15s,background .15s}
+.v-click:hover{border-color:#1FA971;box-shadow:0 4px 12px -8px rgba(11,122,85,.35)}
+.v-click:active{transform:scale(.97)}
+.v-click:focus-visible{outline:2px solid #0B7A55;outline-offset:2px}
+.tg,.tg::after{transition:background .2s,left .2s}
+.v-check div.is-done{color:var(--muted);text-decoration:line-through}
+.v-check i{transition:background .2s}
+.v-slot .tag.air{background:var(--sky-soft);color:#0369a1}
+.v-pop{animation:vpop .28s ease-out}
+@keyframes vpop{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.v-pop{animation:none}.v-click:active{transform:none}}
+:root[data-theme="dark"] .v-click:hover{border-color:#34D399}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .v-click:hover{border-color:#34D399}}

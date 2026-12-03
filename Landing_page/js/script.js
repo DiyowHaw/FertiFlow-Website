@@ -236,13 +236,14 @@ runBtn.addEventListener("click", () => {
 
   // Garis kemajuan baca di atas halaman
   const bar = document.createElement("div"); bar.className = "scroll-bar"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
-  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  const navEl = document.querySelector(".nav");
+  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; if (navEl) navEl.classList.toggle("scrolled", scrollY > 8); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   if (reduce || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   // 1) Sorot cahaya di dalam kartu, mengikuti posisi kursor
-  document.querySelectorAll(".feat-panel, .team-card, .faq details, .dl-card").forEach(card => {
+  document.querySelectorAll(".feat-panel, .faq details, .dl-card").forEach(card => {
     card.classList.add("spot");
     card.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
@@ -351,5 +352,59 @@ runBtn.addEventListener("click", () => {
       else status(data.message || "Pendaftaran gagal, periksa isian kamu.", "bad");
     }catch(_){ status("Server tidak merespons. Coba lagi nanti.", "bad"); }
     btn.disabled = false; btn.textContent = "Buat akun";
+  });
+})();
+
+/* ---------- Kartu fitur interaktif: sakelar pompa, pilih hari jadwal, centang penanganan ---------- */
+(function(){
+  // 1) Sakelar Penyiraman Otomatis / Pestisida A / Pestisida B
+  document.querySelectorAll(".v-sw > div").forEach(row => {
+    const tg = row.querySelector(".tg"); if (!tg) return;
+    const name = row.firstChild.textContent.trim();
+    row.classList.add("v-click");
+    row.setAttribute("role", "switch"); row.tabIndex = 0;
+    const sync = () => { row.setAttribute("aria-checked", tg.classList.contains("on")); row.setAttribute("aria-label", name + (tg.classList.contains("on") ? " menyala" : " mati")); };
+    const flip = () => { tg.classList.toggle("on"); sync(); };
+    sync();
+    row.addEventListener("click", flip);
+    row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } });
+  });
+
+  // 2) Jadwal: klik hari -> jadwal hari itu tampil
+  const JADWAL = {
+    Sen: { jam: "06:00", jenis: "Air",   vol: "2.0 L" },
+    Sel: { jam: "16:30", jenis: "Pupuk", vol: "1.5 L" },
+    Rab: { jam: "06:00", jenis: "Air",   vol: "2.0 L" },
+    Kam: { jam: "16:30", jenis: "Pupuk", vol: "1.5 L" },
+    Jum: { jam: "06:00", jenis: "Air",   vol: "2.0 L" }
+  };
+  document.querySelectorAll(".v-days").forEach(days => {
+    const slot = days.parentElement.querySelector(".v-slot");
+    days.setAttribute("role", "tablist");
+    const pilih = sp => {
+      days.querySelectorAll("span").forEach(s => { s.classList.toggle("on", s === sp); s.setAttribute("aria-selected", s === sp); });
+      const j = JADWAL[sp.textContent.trim()]; if (!j || !slot) return;
+      slot.innerHTML = '<b>' + j.jam + '</b><span class="tag' + (j.jenis === "Air" ? ' air' : '') + '">' + j.jenis + '</span><span style="color:var(--muted)">' + j.vol + '</span>';
+      slot.classList.remove("v-pop"); void slot.offsetWidth; slot.classList.add("v-pop");
+    };
+    days.querySelectorAll("span").forEach(sp => {
+      sp.classList.add("v-click"); sp.setAttribute("role", "tab"); sp.tabIndex = 0;
+      sp.setAttribute("aria-selected", sp.classList.contains("on"));
+      sp.addEventListener("click", () => pilih(sp));
+      sp.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); pilih(sp); } });
+    });
+  });
+
+  // 3) Penanganan: klik tugas -> tandai selesai / belum
+  document.querySelectorAll(".v-check > div").forEach(row => {
+    const i = row.querySelector("i"), s = row.querySelector("s");
+    if (s) { row.appendChild(document.createTextNode(s.textContent)); s.remove(); }
+    if (i && i.classList.contains("done")) row.classList.add("is-done");
+    row.classList.add("v-click"); row.setAttribute("role", "checkbox"); row.tabIndex = 0;
+    const sync = () => row.setAttribute("aria-checked", row.classList.contains("is-done"));
+    const flip = () => { row.classList.toggle("is-done"); if (i) i.classList.toggle("done", row.classList.contains("is-done")); sync(); };
+    sync();
+    row.addEventListener("click", flip);
+    row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } });
   });
 })();

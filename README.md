@@ -33,6 +33,9 @@ README             Kosong; belum berisi dokumentasi proyek
 
 **Landing page** ada di `Landing_page/html/index.html`; `Landing_page/index.html` hanya mengalihkan pengunjung ke sana. Halaman utama menyajikan bagian fitur, tampilan aplikasi, demo diagnosis, FAQ, informasi tim, formulir saran, dan ajakan mengunduh aplikasi.
 
+Link project :
+https://fertiflow.web.id
+
 Fitur yang dijelaskan secara spesifik di situs:
 
 1. **Pemantauan sensor:** kelembapan tanah, suhu udara, kelembapan udara, grafik data, aktivitas penyiraman, dan level tandon.

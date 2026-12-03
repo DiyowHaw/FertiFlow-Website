@@ -1152,6 +1152,7 @@ details{padding:.75rem 1rem}
 .ig-link:hover{border-color:var(--brand);transform:translateY(-1px)}
 .ig-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;
   background:linear-gradient(135deg,#F58529,#DD2A7B 50%,#8134AF)}
+.foot-social .ig-ic{background:none;color:inherit}
 .ig-ic svg{width:19px;height:19px}
 .ig-link b{display:block;font-size:14px;color:var(--ink)}
 .ig-link small{display:block;font-size:12px;color:var(--muted)}

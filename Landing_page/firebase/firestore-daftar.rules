@@ -1,0 +1,44 @@
+// Firestore Rules FertiFlow — Firebase Console > Firestore Database > Rules
+// Ganti SELURUH isi rules dengan isi file ini, lalu Publish.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Form Daftar di landing page ----
+    match /registrasi_pengguna/{docId} {
+      allow read: if request.auth != null && request.auth.uid == docId;
+      allow create: if request.auth != null
+        && docId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['auth_uid', 'create_at', 'email', 'id_user', 'metode', 'nama'])
+        && request.resource.data.auth_uid == request.auth.uid
+        && request.resource.data.id_user == request.auth.uid
+        && request.resource.data.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower()
+        && request.resource.data.metode == 'gmail+kata sandi'
+        && request.resource.data.nama is string
+        && request.resource.data.nama.size() >= 3 && request.resource.data.nama.size() <= 60
+        && request.resource.data.create_at == request.time
+        && getAfter(/databases/$(database)/documents/nama_pengguna/$(request.resource.data.nama.lower())).data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /nama_pengguna/{namaKey} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nama', 'dibuat'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nama is string
+        && namaKey == request.resource.data.nama.lower()
+        && request.resource.data.dibuat == request.time;
+      allow update, delete: if false;
+    }
+
+    // ---- SEMENTARA: semua koleksi lain masih terbuka (mode uji) ----
+    // Dipertahankan supaya aplikasi HP & admin tidak berhenti bekerja.
+    // HAPUS setelah aplikasi punya rules sendiri per koleksi.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

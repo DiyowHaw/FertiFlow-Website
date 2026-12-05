@@ -16,7 +16,7 @@ const FEATURES = {
   jadwal:{title:"Jadwal Air & Pupuk",eyebrow:"Tab Jadwal",path:"jadwal",img:"../img/app-jadwal.jpg",
     desc:"Buat jadwal penyiraman atau pemupukan dengan jam, volume liter, dan hari yang kamu pilih.",
     steps:["Buka tab Jadwal","Tekan Tambah Jadwal","Pilih Air atau Pupuk, atur waktu, volume, dan hari, lalu Simpan"]},
-  diagnosis:{title:"Diagnosis Hama AI",eyebrow:"Tombol kamera",path:"diagnosis",img:"../img/app-diagnosis.jpg",
+  diagnosis:{title:"Diagnosis Hama AI",eyebrow:"",path:"diagnosis",img:"../img/app-diagnosis.jpg",
     desc:"Foto daun tanaman dan biarkan YOLOv8 mendeteksi penyakitnya, lengkap dengan kotak area infeksi dan skor keyakinan.",
     steps:["Tekan tombol kamera di pojok kanan bawah","Ambil foto atau pilih dari galeri","Tunggu hasil analisis, lalu tekan Lihat Solusi Penanganan"]},
   tangani:{title:"Tindakan Penanganan",eyebrow:"Tab Tangani",path:"tangani",img:"../img/app-tangani.jpg",
@@ -236,14 +236,14 @@ runBtn.addEventListener("click", () => {
 
   // Garis kemajuan baca di atas halaman
   const bar = document.createElement("div"); bar.className = "scroll-bar"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
-  const navEl = document.querySelector(".nav");
+  const navEl = document.querySelector(".nav");   // navbar: transparen di atas hero, buram saat halaman digulir
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; if (navEl) navEl.classList.toggle("scrolled", scrollY > 8); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   if (reduce || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   // 1) Sorot cahaya di dalam kartu, mengikuti posisi kursor
-  document.querySelectorAll(".feat-panel, .faq details, .dl-card").forEach(card => {
+  document.querySelectorAll(".feat-panel, .team-card, .faq details, .dl-card").forEach(card => {
     card.classList.add("spot");
     card.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
@@ -278,10 +278,9 @@ runBtn.addEventListener("click", () => {
 })();
 
 /* ---------- Daftar akun ----------
-   Saat ini hanya tampilan + validasi di browser. Database akun menyusul:
-   kalau sudah ada, isi DAFTAR_API dengan alamat file PHP-nya, misalnya "../php/daftar.php" */
+   Akun dibuat di Firebase (Authentication + Firestore "users") lewat js/firebase-daftar.js.
+   Nama / email yang sudah terdaftar ditolak dengan pesan error di kolomnya. */
 (function(){
-  const DAFTAR_API = null;
   const dlg = document.getElementById("authModal");
   const openBtn = document.getElementById("authOpen");
   const f = document.getElementById("formDaftar");
@@ -325,7 +324,6 @@ runBtn.addEventListener("click", () => {
 
   // Validasi
   const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  const isHP = v => /^(\+62|62|0)8[0-9]{7,12}$/.test(v.replace(/[\s-]/g, ""));
   function setErr(inp, text){ const e = inp.closest(".f-row").querySelector(".f-err"); e.textContent = text || ""; e.hidden = !text; inp.classList.toggle("bad", !!text); }
   function status(text, kind){ const s = f.querySelector(".f-status"); s.textContent = text; s.className = "f-status " + (kind || ""); s.hidden = !text; if (text) s.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
   f.querySelectorAll("input").forEach(i => i.addEventListener("input", () => setErr(i, "")));
@@ -334,111 +332,30 @@ runBtn.addEventListener("click", () => {
     e.preventDefault(); status("");
     let ok = true;
     if (f.nama.value.trim().length < 3){ setErr(f.nama, "Tulis nama minimal 3 huruf."); ok = false; }
+    else if (f.nama.value.includes("/")){ setErr(f.nama, "Nama tidak boleh memakai tanda /."); ok = false; }
     const v = f.akun.value.trim();
-    if (!v){ setErr(f.akun, "Isi email atau nomor HP."); ok = false; }
-    else if (!isEmail(v) && !isHP(v)){ setErr(f.akun, "Tulis email (nama@contoh.com) atau nomor HP (08xxxxxxxxxx)."); ok = false; }
+    if (!v){ setErr(f.akun, "Isi email kamu."); ok = false; }
+    else if (!isEmail(v)){ setErr(f.akun, "Tulis email yang benar, mis. nama@contoh.com."); ok = false; }
     if (f.password.value.length < 8){ setErr(f.password, "Kata sandi minimal 8 karakter."); ok = false; }
     if (!f.password2.value || f.password2.value !== f.password.value){ setErr(f.password2, "Kata sandi belum sama."); ok = false; }
     if (!ok){ f.querySelector(".bad").focus(); return; }
 
-    const nama = f.nama.value.trim();
-    if (!DAFTAR_API){ showDone(nama, true); return; }   // database belum ada: langsung ke langkah QR (mode uji)
+    const nama = f.nama.value.trim().replace(/\s+/g, " ");
     const btn = f.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = "Memproses…";
     try{
-      const res = await fetch(DAFTAR_API, { method: "POST", body: new FormData(f) });
-      const data = await res.json();
+      if (typeof window.daftarAkun !== "function")      // modul Firebase belum termuat (mis. tanpa internet)
+        await new Promise((ok, no) => { addEventListener("firebase-daftar-siap", ok, { once: true }); setTimeout(no, 8000); });
+      const data = await window.daftarAkun({ nama, email: v, password: f.password.value });
       if (data.ok) showDone(nama, false);
-      else status(data.message || "Pendaftaran gagal, periksa isian kamu.", "bad");
-    }catch(_){ status("Server tidak merespons. Coba lagi nanti.", "bad"); }
-    btn.disabled = false; btn.textContent = "Buat akun";
-  });
-})();
-
-/* ---------- Kartu fitur interaktif: sakelar pompa, pilih hari jadwal, centang penanganan ---------- */
-(function(){
-  // 1) Sakelar Penyiraman Otomatis / Pestisida A / Pestisida B
-  document.querySelectorAll(".v-sw").forEach(group => {
-    const rows = [...group.querySelectorAll(":scope > div")].map(row => {
-      const tg = row.querySelector(".tg");
-      if (!tg) return null;
-      const name = row.firstChild.textContent.trim();
-      row.classList.add("v-click");
-      row.setAttribute("role", "switch");
-      return { row, tg, name };
-    }).filter(Boolean);
-    const watering = rows.find(({ name }) => name === "Penyiraman Otomatis");
-    if (!watering) return;
-
-    const sync = () => {
-      rows.forEach(({ row, tg, name }) => {
-        const isOn = tg.classList.contains("on");
-        const disabled = row !== watering.row && watering.tg.classList.contains("on");
-        row.tabIndex = disabled ? -1 : 0;
-        row.classList.toggle("is-disabled", disabled);
-        row.setAttribute("aria-disabled", String(disabled));
-        row.setAttribute("aria-checked", String(isOn));
-        row.setAttribute("aria-label", name + (isOn ? " menyala" : " mati"));
-      });
-    };
-    const flip = target => {
-      if (target.row.getAttribute("aria-disabled") === "true") return;
-      target.tg.classList.toggle("on");
-      if (target.row === watering.row && target.tg.classList.contains("on")) {
-        rows.filter(({ row }) => row !== watering.row).forEach(({ tg }) => tg.classList.remove("on"));
-      } else if (target.tg.classList.contains("on")) {
-        watering.tg.classList.remove("on");
+      else {
+        // tampilkan error di kolom masing-masing (mis. "Email ini sudah terdaftar")
+        const errs = data.errors || {};
+        Object.keys(errs).forEach(k => { if (f[k]) setErr(f[k], errs[k]); });
+        status(data.message || "Pendaftaran gagal, periksa isian kamu.", "bad");
+        const bad = f.querySelector(".bad"); if (bad) bad.focus();
       }
-      sync();
-    };
-
-    rows.forEach(target => {
-      target.row.addEventListener("click", () => flip(target));
-      target.row.addEventListener("keydown", event => {
-        if (event.key === " " || event.key === "Enter") {
-          event.preventDefault();
-          flip(target);
-        }
-      });
-    });
-    sync();
-  });
-
-  // 2) Jadwal: klik hari -> jadwal hari itu tampil
-  const JADWAL = {
-    Sen: { jam: "06:00", jenis: "Air",   vol: "2.0 L" },
-    Sel: { jam: "16:30", jenis: "Pupuk", vol: "1.5 L" },
-    Rab: { jam: "06:00", jenis: "Air",   vol: "2.0 L" },
-    Kam: { jam: "16:30", jenis: "Pupuk", vol: "1.5 L" },
-    Jum: { jam: "06:00", jenis: "Air",   vol: "2.0 L" }
-  };
-  document.querySelectorAll(".v-days").forEach(days => {
-    const slot = days.parentElement.querySelector(".v-slot");
-    days.setAttribute("role", "tablist");
-    const pilih = sp => {
-      days.querySelectorAll("span").forEach(s => { s.classList.toggle("on", s === sp); s.setAttribute("aria-selected", s === sp); });
-      const j = JADWAL[sp.textContent.trim()]; if (!j || !slot) return;
-      slot.innerHTML = '<b>' + j.jam + '</b><span class="tag' + (j.jenis === "Air" ? ' air' : '') + '">' + j.jenis + '</span><span style="color:var(--muted)">' + j.vol + '</span>';
-      slot.classList.remove("v-pop"); void slot.offsetWidth; slot.classList.add("v-pop");
-    };
-    days.querySelectorAll("span").forEach(sp => {
-      sp.classList.add("v-click"); sp.setAttribute("role", "tab"); sp.tabIndex = 0;
-      sp.setAttribute("aria-selected", sp.classList.contains("on"));
-      sp.addEventListener("click", () => pilih(sp));
-      sp.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); pilih(sp); } });
-    });
-  });
-
-  // 3) Penanganan: klik tugas -> tandai selesai / belum
-  document.querySelectorAll(".v-check > div").forEach(row => {
-    const i = row.querySelector("i"), s = row.querySelector("s");
-    if (s) { row.appendChild(document.createTextNode(s.textContent)); s.remove(); }
-    if (i && i.classList.contains("done")) row.classList.add("is-done");
-    row.classList.add("v-click"); row.setAttribute("role", "checkbox"); row.tabIndex = 0;
-    const sync = () => row.setAttribute("aria-checked", row.classList.contains("is-done"));
-    const flip = () => { row.classList.toggle("is-done"); if (i) i.classList.toggle("done", row.classList.contains("is-done")); sync(); };
-    sync();
-    row.addEventListener("click", flip);
-    row.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } });
+    }catch(_){ status("Tidak bisa terhubung ke Firebase. Periksa koneksi internet lalu coba lagi.", "bad"); }
+    btn.disabled = false; btn.textContent = "Buat akun";
   });
 })();

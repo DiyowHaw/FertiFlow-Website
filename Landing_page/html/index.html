@@ -45,7 +45,7 @@
     <div class="wrap">
       <div>
         <span class="eyebrow">Fertigasi cerdas berbasis AIoT</span>
-        <h1>Air dan Pupuk<br class="br-lg"> Tepat Takaran,<br class="br-lg"> <em>Lahan Terpantau<br class="br-lg"> dari Genggaman.</em></h1>
+        <h1>Air dan pupuk<br class="br-lg"> tepat takaran,<br class="br-lg"> <em>lahan terpantau<br class="br-lg"> dari genggaman.</em></h1>
         <p class="lede">FertiFlow menghubungkan sensor di lahanmu dengan aplikasi di ponsel. Pantau kelembapan tanah dan suhu, atur jadwal penyiraman dan pemupukan, lalu foto daun yang sakit untuk didiagnosis oleh AI YOLOv8.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary js-store" href="#unduh">
@@ -142,7 +142,7 @@
           </div>
           <h3>Diagnosis Hama AI</h3>
           <p>Foto daun dari kamera atau galeri. YOLOv8 menandai area yang terinfeksi, menyebut penyakitnya, dan tingkat keyakinannya.</p>
-          <div class="feat-foot"><span>tab diagnosis AI</span><button class="go" type="button" data-f="diagnosis">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          <div class="feat-foot"><span></span><button class="go" type="button" data-f="diagnosis">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
           <div class="feat feat-panel" data-k="tangani" hidden>
           <div class="feat-vis"><div class="v-check">
@@ -276,17 +276,17 @@
             <p>FertiFlow adalah sistem fertigasi cerdas yang menggabungkan Internet of Things dan kecerdasan buatan. Sensor di lahan mengukur kondisi tanaman, perangkat menyiram dan memupuk sesuai kebutuhan, dan AI membantu mengenali penyakit daun lebih awal.</p>
             <p>Tujuannya sederhana: air dan pupuk dipakai seperlunya, dan masalah tanaman cepat ditangani.</p>
           </div>
-          <!-- Tim: satu kartu + divisi (17 anggota terlalu banyak untuk ditampilkan per orang) -->
+          <!-- Tim: satu kartu + divisi (16 anggota terlalu banyak untuk ditampilkan per orang) -->
           <div class="team-card">
             <div class="team-head">
-              <span class="team-mark"><img src="../img/logo-fertiflow-tim.png" alt="Logo FertiFlow" width="48" height="48"></span>
-              <div><b>Tim Keluarga Cemara</b><small>17 mahasiswa · Politeknik Negeri Lampung</small></div>
+              <span class="team-mark">KC</span>
+              <div><b>Tim Keluarga Cemara</b><small>16 mahasiswa · Politeknik Negeri Lampung</small></div>
             </div>
             <!-- SESUAIKAN: nama divisi dan jumlah anggotanya -->
             <ul class="divisions">
               <li><b>Aplikasi Seluler</b><span>Tampilan &amp; fitur aplikasi Android</span></li>
               <li><b>IoT &amp; Perangkat</b><span>ESP32, sensor, pompa, Firebase</span></li>
-              <li><b>Kecerdasan Buatan</b><span>Deep learning &amp; model YOLOv8</span></li>
+              <li><b>Kecerdasan Buatan</b><span>Data latih &amp; model YOLOv8</span></li>
               <li><b>Situs Web &amp; Admin</b><span>Situs informasi &amp; portal admin</span></li>
             </ul>
           </div>
@@ -299,11 +299,11 @@
 
           <form id="saranForm" class="saran-form" novalidate>
             <div class="f-row">
-              <label for="sNama">Nama</label>
+              <label for="sNama">Nama <span class="opt">(opsional)</span></label>
               <input id="sNama" name="nama" type="text" maxlength="60" autocomplete="name" placeholder="Nama kamu">
             </div>
             <div class="f-row">
-              <label for="sEmail">Email</label>
+              <label for="sEmail">Email <span class="opt">(opsional, kalau ingin dibalas)</span></label>
               <input id="sEmail" name="email" type="email" maxlength="100" autocomplete="email" placeholder="nama@contoh.com">
               <small class="f-err" id="sEmailErr" hidden></small>
             </div>
@@ -354,14 +354,13 @@
         <nav aria-label="Tautan footer">
           <a href="#fitur">Fitur</a><a href="#tampilan">Tampilan</a><a href="#demo">Diagnosis AI</a><a href="#faq">FAQ</a><a href="#tentang">Tentang</a>
         </nav>
-        <!-- SESUAIKAN: ganti nama akun & tautan Instagram di bawah dengan akun asli -->
         <div class="foot-social">
-          <a class="ig-link" href="https://www.instagram.com/fertiflow/" target="_blank" rel="noopener">
-            <span class="ig-ic"><img src="../img/Logo.png" alt="Logo FertiFlow" width="40" height="38"></span>
+          <a class="foot-item" href="https://www.instagram.com/fertiflow?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram FertiFlow">
+            <img src="../img/logo-fertiflow.png" alt="Logo FertiFlow" width="44" height="44">
             <span><b>FertiFlow</b><small>Intelligent Irrigation and Fertigation System</small></span>
           </a>
-          <a class="ig-link foot-prodi" href="https://www.instagram.com/trpl.polinela/" target="_blank" rel="noopener">
-            <span class="ig-ic prodi-ic"><img src="../img/Logo TRPL.png" alt="Logo TRPL" width="40" height="38"></span>
+          <a class="foot-item" href="https://www.instagram.com/trpl.polinela?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram Program Studi TRPL Polinela">
+            <img src="../img/logo-trpl.png" alt="Logo Program Studi Teknologi Rekayasa Perangkat Lunak" width="44" height="44">
             <span><b>Program Studi Teknologi Rekayasa Perangkat Lunak</b><small>Politeknik Negeri Lampung</small></span>
           </a>
         </div>
@@ -408,8 +407,8 @@
         <small class="f-err" hidden></small>
       </div>
       <div class="f-row">
-        <label for="upId">Email atau nomor HP</label>
-        <input id="upId" name="akun" type="text" maxlength="100" autocomplete="username" placeholder="nama@contoh.com / 08xxxxxxxxxx" required>
+        <label for="upId">Email</label>
+        <input id="upId" name="akun" type="email" maxlength="100" autocomplete="email" placeholder="nama@contoh.com" required>
         <small class="f-err" hidden></small>
       </div>
       <div class="f-row">
@@ -436,6 +435,7 @@
     </div>
   </dialog>
   <script type="module" src="../js/firebase-saran.js"></script>
+  <script type="module" src="../js/firebase-daftar.js"></script>
   <script src="../js/script.js"></script>
 </body>
 </html>

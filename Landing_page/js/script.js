@@ -162,6 +162,135 @@ runBtn.addEventListener("click", () => {
   [...hs, ...picks].forEach(b => b.addEventListener("click", () => select(b.dataset.k)));
 })();
 
+/* ---------- Aktivitas interaktif pada pratinjau fitur ---------- */
+(function(){
+  const sensorSamples = [
+    { soil: "5%", temperature: "30.9°", humidity: "65%" },
+    { soil: "42%", temperature: "29.8°", humidity: "68%" },
+    { soil: "47%", temperature: "28.6°", humidity: "71%" }
+  ];
+  let sensorSample = 0;
+  document.querySelectorAll('[data-demo="sensor"]').forEach(button => {
+    button.addEventListener("click", () => {
+      sensorSample = (sensorSample + 1) % sensorSamples.length;
+      const sample = sensorSamples[sensorSample];
+      Object.entries(sample).forEach(([key, value]) => {
+        const reading = document.querySelector(`[data-sensor="${key}"]`);
+        if (reading) reading.textContent = value;
+      });
+      const status = document.querySelector("[data-sensor-status]");
+      if (status) status.textContent = `Contoh simulasi · sampel ${sensorSample + 1}`;
+    });
+  });
+
+  document.querySelectorAll(".v-sw").forEach(group => {
+    const rows = [...group.querySelectorAll(":scope > div")].map(row => {
+      const toggle = row.querySelector(".tg");
+      const label = row.querySelector(":scope > span:first-child");
+      if (!toggle || !label) return null;
+      return { row, toggle, label: label.textContent.trim() };
+    }).filter(Boolean);
+    const watering = rows.find(item => item.label === "Penyiraman Otomatis");
+    if (!watering) return;
+
+    const sync = () => rows.forEach(({ row, toggle, label }) => {
+      const isOn = toggle.classList.contains("on");
+      const disabled = row !== watering.row && watering.toggle.classList.contains("on");
+      row.setAttribute("role", "switch");
+      row.setAttribute("aria-label", `${label} ${isOn ? "menyala" : "mati"}`);
+      row.setAttribute("aria-checked", String(isOn));
+      row.setAttribute("aria-disabled", String(disabled));
+      row.tabIndex = disabled ? -1 : 0;
+      row.classList.toggle("is-disabled", disabled);
+    });
+    const flip = item => {
+      if (item.row.getAttribute("aria-disabled") === "true") return;
+      item.toggle.classList.toggle("on");
+      if (item.row === watering.row && item.toggle.classList.contains("on")) {
+        rows.filter(row => row !== watering).forEach(row => row.toggle.classList.remove("on"));
+      } else if (item.toggle.classList.contains("on")) {
+        watering.toggle.classList.remove("on");
+      }
+      sync();
+    };
+    rows.forEach(item => {
+      item.row.classList.add("v-click");
+      item.row.addEventListener("click", () => flip(item));
+      item.row.addEventListener("keydown", event => {
+        if (event.key === " " || event.key === "Enter") {
+          event.preventDefault();
+          flip(item);
+        }
+      });
+    });
+    sync();
+  });
+
+  const schedules = {
+    Sen: { time: "06:00", type: "Air", amount: "2.0 L" },
+    Sel: { time: "16:30", type: "Pupuk", amount: "1.5 L" },
+    Rab: { time: "06:00", type: "Air", amount: "2.0 L" },
+    Kam: { time: "16:30", type: "Pupuk", amount: "1.5 L" },
+    Jum: { time: "06:00", type: "Air", amount: "2.0 L" }
+  };
+  document.querySelectorAll(".v-days").forEach(days => {
+    const slot = days.parentElement.querySelector(".v-slot");
+    days.querySelectorAll("button").forEach(day => {
+      day.addEventListener("click", () => {
+        days.querySelectorAll("button").forEach(item => {
+          const selected = item === day;
+          item.classList.toggle("on", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        const schedule = schedules[day.textContent.trim()];
+        if (!schedule || !slot) return;
+        slot.innerHTML = `<b>${schedule.time}</b><span class="tag${schedule.type === "Air" ? " air" : ""}">${schedule.type}</span><span style="color:var(--muted)">${schedule.amount}</span>`;
+      });
+    });
+  });
+
+  document.querySelectorAll(".v-check-item").forEach(item => {
+    item.addEventListener("click", () => {
+      const done = item.getAttribute("aria-checked") !== "true";
+      item.setAttribute("aria-checked", String(done));
+      item.classList.toggle("is-done", done);
+    });
+  });
+
+  document.querySelectorAll('[data-demo="diagnosis"]').forEach(button => {
+    const panel = button.closest(".feat-panel");
+    const box = panel && panel.querySelector(".v-photo .box");
+    const status = panel && panel.querySelector("[data-diagnosis-status]");
+    button.addEventListener("click", () => {
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = "Menganalisis...";
+      if (box) box.hidden = true;
+      if (status) status.textContent = "Memeriksa contoh gambar dengan YOLOv8...";
+      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 900;
+      setTimeout(() => {
+        if (box) box.hidden = false;
+        if (status) status.textContent = "Bercak daun terdeteksi · keyakinan 91% (simulasi)";
+        button.textContent = "Analisis ulang";
+        button.disabled = false;
+      }, delay);
+    });
+  });
+
+  document.querySelectorAll(".v-bar").forEach(bar => {
+    bar.addEventListener("click", () => {
+      const chart = bar.closest(".v-bars");
+      const summary = chart && chart.closest(".feat-panel").querySelector("[data-activity-summary]");
+      chart.querySelectorAll(".v-bar").forEach(item => {
+        const selected = item === bar;
+        item.classList.toggle("on", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      if (summary) summary.textContent = `${bar.getAttribute("aria-label").replace(", ", ": ").replace(" liter", " L")} digunakan`;
+    });
+  });
+})();
+
 /* ---------- Tampilan aplikasi: satu HP, layar berganti ---------- */
 (function(){
   const imgs = [...document.querySelectorAll("#vPhone img")];

@@ -88,7 +88,7 @@
       <div class="sec-head">
         <span class="eyebrow">Fitur aplikasi</span>
         <h2>Sentuh tanamannya, kenali fiturnya</h2>
-        <p>Klik angka pada tanaman cabai.</p>
+        <p>Pilih angka atau tombol fitur untuk mencoba simulasinya. Data yang ditampilkan adalah contoh.</p>
       </div>
 
       <div class="plant-wrap">
@@ -108,19 +108,20 @@
         <div class="feat-side">
           <div class="feat feat-panel" data-k="monitoring">
           <div class="feat-vis"><div class="v-tiles">
-            <div class="v-tile"><b>5%</b><small>Kelembapan Tanah</small></div>
-            <div class="v-tile"><b>30.9°</b><small>Suhu Udara</small></div>
-            <div class="v-tile"><b>65%</b><small>Kelembapan Udara</small></div>
+            <div class="v-tile"><b data-sensor="soil">5%</b><small>Kelembapan Tanah</small></div>
+            <div class="v-tile"><b data-sensor="temperature">30.9°</b><small>Suhu Udara</small></div>
+            <div class="v-tile"><b data-sensor="humidity">65%</b><small>Kelembapan Udara</small></div>
           </div></div>
           <h3>Pemantauan Sensor</h3>
           <p>Data dari sensor di lahan masuk ke ponselmu secara langsung, lengkap dengan grafik 7 hari terakhir.</p>
+          <div class="demo-action"><button type="button" class="demo-control" data-demo="sensor">Lihat sampel sensor berikutnya</button><span data-sensor-status role="status" aria-live="polite">Contoh simulasi · sampel 1</span></div>
           <div class="feat-foot"><span>Tab Beranda</span><button class="go" type="button" data-f="monitoring">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
           <div class="feat feat-panel" data-k="kontrol" hidden>
           <div class="feat-vis"><div class="v-sw">
-            <div>Penyiraman Otomatis <span class="tg on"></span></div>
-            <div>Pestisida A <span class="tg"></span></div>
-            <div>Pestisida B <span class="tg"></span></div>
+            <div><span>Penyiraman Otomatis</span><span class="tg on"></span></div>
+            <div><span>Pestisida A</span><span class="tg"></span></div>
+            <div><span>Pestisida B</span><span class="tg"></span></div>
           </div></div>
           <h3>Kontrol Pompa &amp; Pestisida</h3>
           <p>Nyalakan penyiraman atau pestisida dari jarak jauh, atau biarkan mode otomatis bekerja. Level tandon dan pupuk selalu terlihat.</p>
@@ -128,7 +129,9 @@
         </div>
           <div class="feat feat-panel" data-k="jadwal" hidden>
           <div class="feat-vis"><div>
-            <div class="v-days"><span>Sen</span><span>Sel</span><span>Rab</span><span class="on">Kam</span><span>Jum</span></div>
+            <div class="v-days" role="group" aria-label="Pilih hari jadwal">
+              <button type="button" aria-pressed="false">Sen</button><button type="button" aria-pressed="false">Sel</button><button type="button" aria-pressed="false">Rab</button><button type="button" class="on" aria-pressed="true">Kam</button><button type="button" aria-pressed="false">Jum</button>
+            </div>
             <div class="v-slot"><b>16:30</b><span class="tag">Pupuk</span><span style="color:var(--muted)">1.5 L</span></div>
           </div></div>
           <h3>Jadwal Air &amp; Pupuk</h3>
@@ -138,28 +141,36 @@
           <div class="feat feat-panel" data-k="diagnosis" hidden>
           <div class="feat-vis v-photo">
             <img src="../img/daun-leaf-spot.jpg" alt="" loading="lazy">
-            <div class="box"><span>Bercak Daun 91%</span></div>
+            <div class="box" hidden><span>Bercak Daun 91%</span></div>
           </div>
           <h3>Diagnosis Hama AI</h3>
           <p>Foto daun dari kamera atau galeri. YOLOv8 menandai area yang terinfeksi, menyebut penyakitnya, dan tingkat keyakinannya.</p>
+          <div class="demo-action"><button type="button" class="demo-control" data-demo="diagnosis">Analisis contoh daun</button><span data-diagnosis-status role="status" aria-live="polite">Jalankan simulasi untuk melihat hasil deteksi.</span></div>
           <div class="feat-foot"><span></span><button class="go" type="button" data-f="diagnosis">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
           <div class="feat feat-panel" data-k="tangani" hidden>
-          <div class="feat-vis"><div class="v-check">
-            <div><i class="done"></i><s>Buang daun yang terinfeksi parah</s></div>
-            <div><i></i>Aplikasikan fungisida mankozeb</div>
-            <div><i></i>Pastikan sirkulasi udara baik</div>
+          <div class="feat-vis"><div class="v-check" role="group" aria-label="Daftar tindakan penanganan">
+            <button type="button" class="v-check-item is-done" role="checkbox" aria-checked="true"><i aria-hidden="true"></i><span>Buang daun yang terinfeksi parah</span></button>
+            <button type="button" class="v-check-item" role="checkbox" aria-checked="false"><i aria-hidden="true"></i><span>Aplikasikan fungisida mankozeb</span></button>
+            <button type="button" class="v-check-item" role="checkbox" aria-checked="false"><i aria-hidden="true"></i><span>Pastikan sirkulasi udara baik</span></button>
           </div></div>
           <h3>Tindakan Penanganan</h3>
           <p>Setiap hasil deteksi jadi daftar tugas: langkah penanganan, saran pestisida, dan status sampai kamu tandai selesai.</p>
           <div class="feat-foot"><span>Tab Tangani</span><button class="go" type="button" data-f="tangani">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
           <div class="feat feat-panel" data-k="aktivitas" hidden>
-          <div class="feat-vis"><div class="v-bars">
-            <div><span style="height:42%"></span>Sen</div><div><span style="height:70%"></span>Sel</div><div><span style="height:30%"></span>Rab</div><div><span style="height:55%"></span>Kam</div><div><span style="height:80%"></span>Jum</div><div><span style="height:50%"></span>Sab</div><div><span style="height:38%"></span>Min</div>
+          <div class="feat-vis"><div class="v-bars" role="group" aria-label="Penggunaan air per hari">
+            <button type="button" class="v-bar" style="--bar-height:42%" aria-label="Senin, 2,4 liter" aria-pressed="false"><span></span><small>Sen</small></button>
+            <button type="button" class="v-bar" style="--bar-height:70%" aria-label="Selasa, 4 liter" aria-pressed="false"><span></span><small>Sel</small></button>
+            <button type="button" class="v-bar" style="--bar-height:30%" aria-label="Rabu, 1,8 liter" aria-pressed="false"><span></span><small>Rab</small></button>
+            <button type="button" class="v-bar" style="--bar-height:55%" aria-label="Kamis, 3,2 liter" aria-pressed="false"><span></span><small>Kam</small></button>
+            <button type="button" class="v-bar on" style="--bar-height:80%" aria-label="Jumat, 4,6 liter" aria-pressed="true"><span></span><small>Jum</small></button>
+            <button type="button" class="v-bar" style="--bar-height:50%" aria-label="Sabtu, 2,9 liter" aria-pressed="false"><span></span><small>Sab</small></button>
+            <button type="button" class="v-bar" style="--bar-height:38%" aria-label="Minggu, 2,2 liter" aria-pressed="false"><span></span><small>Min</small></button>
           </div></div>
           <h3>Aktivitas Penyiraman</h3>
           <p>Liter air yang dipakai tiap hari tercatat otomatis, jadi kamu tahu total pemakaian air minggu ini.</p>
+          <p class="activity-summary" data-activity-summary aria-live="polite">Jumat: 4,6 L digunakan</p>
           <div class="feat-foot"><span>Tab Beranda</span><button class="go" type="button" data-f="aktivitas">Lihat di aplikasi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         </div>
           <div class="fpicks" role="group" aria-label="Pilih fitur">
